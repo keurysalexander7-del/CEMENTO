@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air-Tech Spray Adhesive | Cemento de Alta Presión para Tapicería</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:      #C9A84C;
+    --gold-lt:   #E8C97A;
+    --gold-dim:  #7A5E20;
+    --slate:     #1C2333;
+    --slate-md:  #242D40;
+    --slate-lt:  #2E3A52;
+    --slate-xlt: #3A4869;
+    --cream:     #F0EAD8;
+    --cream-dim: rgba(240,234,216,0.6);
+    --teal:      #3D9B8F;
+    --teal-lt:   #5EC4B5;
+    --bg:        #111820;
+    --bg-dark:   #0C1118;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 70% at 75% 50%, rgba(201,168,76,0.13) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(61,155,143,0.08) 0%, transparent 60%),
+      repeating-linear-gradient(-52deg, transparent, transparent 60px, rgba(201,168,76,0.025) 60px, rgba(201,168,76,0.025) 61px);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold-lt) 50%, var(--gold) 70%, transparent 100%);
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-lt);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    width: fit-content;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 8vw, 108px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, var(--gold-lt) 0%, var(--gold) 50%, var(--gold-dim) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--cream-dim);
+    margin-top: 26px;
+    max-width: 400px;
+    line-height: 1.75;
+  }
+
+  .hero-ctas { display: flex; gap: 16px; margin-top: 44px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 100%);
+    color: #111;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.45); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 30px;
+    border: 1.5px solid rgba(240,234,216,0.25);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold-lt); transform: translateY(-2px); }
+
+  .stat-chips { display: flex; gap: 10px; margin-top: 40px; flex-wrap: wrap; }
+
+  .chip {
+    border: 1px solid rgba(61,155,143,0.35);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-lt);
+    background: rgba(61,155,143,0.08);
+  }
+
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 60px 40px;
+  }
+
+  .can-wrapper {
+    position: relative;
+    z-index: 2;
+    animation: float 4.5s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{ transform: translateY(0) rotate(-1.5deg); } 50%{ transform: translateY(-20px) rotate(1.5deg); } }
+
+  .can-wrapper img {
+    width: min(320px, 78vw);
+    border-radius: 14px;
+    filter: drop-shadow(0 24px 70px rgba(201,168,76,0.28)) drop-shadow(0 0 50px rgba(0,0,0,0.7));
+  }
+
+  .glow-ring {
+    position: absolute;
+    width: 440px; height: 440px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 68%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: pulse 3.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(1);} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.1);} }
+
+  .ring2 {
+    position: absolute;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: pulse2 3.5s ease-in-out infinite 0.8s;
+  }
+  @keyframes pulse2 { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.4;} 50%{transform:translate(-50%,-50%) scale(1.15);opacity:.8;} }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: linear-gradient(90deg, var(--slate) 0%, var(--slate-md) 50%, var(--slate) 100%);
+    border-top: 1px solid rgba(201,168,76,0.25);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+  @keyframes marquee { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+  /* ── SECTIONS ── */
+  .section { padding: 100px 80px; max-width: 1300px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--teal-lt);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 70px);
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 60px;
+  }
+
+  .gold-line {
+    display: block;
+    width: 56px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 20px;
+  }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .feature-card {
+    background: var(--slate-md);
+    padding: 40px 34px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--teal));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .feature-card:hover { background: var(--slate-lt); }
+  .feature-card:hover::after { transform: scaleX(1); }
+
+  .feature-icon { font-size: 34px; margin-bottom: 18px; display: block; }
+  .feature-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .feature-desc { font-size: 13.5px; line-height: 1.72; color: var(--cream-dim); font-weight: 300; }
+
+  /* ── APPLICATIONS ── */
+  .apps-bg {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--slate) 50%, var(--bg-dark) 100%);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .apps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  .app-card {
+    background: linear-gradient(145deg, var(--slate-md) 0%, var(--slate-lt) 100%);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 12px;
+    padding: 32px 22px;
+    text-align: center;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .app-card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 12px 40px rgba(201,168,76,0.18); }
+
+  .app-icon { font-size: 42px; margin-bottom: 14px; display: block; }
+  .app-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.05em; color: var(--cream); margin-bottom: 8px; }
+  .app-desc { font-size: 13px; color: var(--cream-dim); line-height: 1.65; font-weight: 300; }
+
+  /* ── STEPS ── */
+  .steps-bg { background: var(--bg); border-top: 1px solid rgba(255,255,255,0.05); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .step {
+    padding: 40px 30px;
+    background: var(--slate-md);
+    border-right: 1px solid rgba(201,168,76,0.1);
+  }
+  .step:last-child { border-right: none; }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: rgba(201,168,76,0.1);
+    margin-bottom: 6px;
+  }
+  .step-title { font-family: 'Bebas Neue', sans-serif; font-size: 21px; color: var(--gold-lt); margin-bottom: 10px; letter-spacing: 0.05em; }
+  .step-text { font-size: 13px; color: var(--cream-dim); line-height: 1.7; font-weight: 300; }
+
+  .warning-bar {
+    background: rgba(61,155,143,0.07);
+    border: 1px solid rgba(61,155,143,0.25);
+    border-radius: 8px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 40px;
+    font-size: 13px;
+    color: var(--cream-dim);
+    line-height: 1.65;
+  }
+  .warning-bar .icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+
+  /* ── SPECS ── */
+  .specs-bg { background: var(--slate); }
+
+  .specs-table { width: 100%; border-collapse: collapse; }
+  .specs-table tr { border-bottom: 1px solid rgba(201,168,76,0.08); transition: background 0.18s; }
+  .specs-table tr:hover { background: rgba(201,168,76,0.05); }
+  .specs-table td { padding: 17px 22px; font-size: 14px; }
+  .specs-table td:first-child { color: var(--gold); font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; width: 220px; }
+  .specs-table td:last-child { color: var(--cream); font-weight: 400; }
+
+  /* ── GALLERY ── */
+  .gallery-bg { background: var(--bg-dark); border-top: 1px solid rgba(201,168,76,0.08); }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 10px;
+  }
+  .gal-item {
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--slate);
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: border-color 0.3s;
+  }
+  .gal-item:first-child { grid-row: 1 / 3; }
+  .gal-item:hover { border-color: rgba(201,168,76,0.4); }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.88) saturate(0.95); transition: transform 0.45s, filter 0.45s; }
+  .gal-item:hover img { transform: scale(1.06); filter: brightness(1) saturate(1.15); }
+
+  /* ── CTA ── */
+  .cta-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--slate) 0%, var(--slate-md) 40%, #1e2d40 100%);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 100px 80px;
+  }
+  .cta-section::before {
+    content: 'AIRTECH';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 260px;
+    color: rgba(201,168,76,0.04);
+    right: -30px; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+  .cta-section::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, transparent, var(--gold) 30%, var(--gold-lt) 70%, transparent);
+  }
+
+  .cta-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 60px; position: relative; z-index: 2; }
+
+  .cta-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(46px, 6vw, 86px); color: var(--cream); line-height: 1; }
+  .cta-title em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--gold-lt), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cta-sub { color: var(--cream-dim); font-size: 15px; margin-top: 14px; max-width: 480px; line-height: 1.7; font-weight: 300; }
+
+  .cta-contacts { display: flex; flex-direction: column; gap: 14px; min-width: 290px; }
+
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--cream);
+    padding: 18px 26px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .contact-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateX(6px); box-shadow: 0 4px 20px rgba(201,168,76,0.15); }
+
+  .cb-icon { font-size: 22px; }
+  .cb-label { font-size: 11px; font-weight: 400; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+  .cb-value { font-size: 15px; font-weight: 700; display: block; color: var(--cream); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg-dark);
+    padding: 36px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    font-size: 12.5px;
+    color: rgba(240,234,216,0.3);
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    background: linear-gradient(90deg, var(--gold-lt), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.12em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-text { padding: 80px 32px 40px; }
+    .hero-visual { padding: 30px 32px 70px; }
+    .section { padding: 70px 32px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .apps-grid { grid-template-columns: repeat(2,1fr); }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gal-item:first-child { grid-row: auto; }
+    .cta-section { padding: 70px 32px; }
+    .cta-inner { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 36px 32px; }
+  }
+  @media (max-width: 580px) {
+    .apps-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .hero-ctas { flex-direction: column; }
+    .gallery { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="tag">✦ Cemento de Alta Presión</span>
+    <h1>AIR-TECH<span>Spray<br>Adhesive</span></h1>
+    <p class="hero-sub">Pegamento industrial de alto rendimiento para tapicería de muebles y asientos de vehículos. Aplicación con pistola de alta presión o brocha. Agarre inmediato, sin hilos.</p>
+    <div class="stat-chips">
+      <span class="chip">⚡ Curado Rápido</span>
+      <span class="chip">🌡️ Resistente al Calor</span>
+      <span class="chip">💪 Alta Adherencia</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="https://wa.me/18297952696?text=Hola%2C+me+interesa+el+Spray+Adhesive+Air-Tech" target="_blank" class="btn-primary">📲 Pedir por WhatsApp</a>
+      <a href="#como-usar" class="btn-secondary">▶ Cómo se usa</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="glow-ring"></div>
+    <div class="ring2"></div>
+    <div class="can-wrapper">
+      <img src="/mnt/user-data/uploads/WhatsApp_Image_2026-05-17_at_13_22_13__1_.jpeg" alt="Air-Tech Spray Adhesive">
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    ALTA PRESIÓN &nbsp;✦&nbsp; TAPICERÍA PROFESIONAL &nbsp;✦&nbsp; MUEBLES &amp; VEHÍCULOS &nbsp;✦&nbsp; CURADO RÁPIDO &nbsp;✦&nbsp; SIN HILOS &nbsp;✦&nbsp; RESISTENTE AL CALOR &nbsp;✦&nbsp;
+    ALTA PRESIÓN &nbsp;✦&nbsp; TAPICERÍA PROFESIONAL &nbsp;✦&nbsp; MUEBLES &amp; VEHÍCULOS &nbsp;✦&nbsp; CURADO RÁPIDO &nbsp;✦&nbsp; SIN HILOS &nbsp;✦&nbsp; RESISTENTE AL CALOR &nbsp;✦&nbsp;
+  </div>
+</div>
+
+<!-- ═══ FEATURES ═══ -->
+<div style="background: var(--bg);">
+<div class="section">
+  <p class="section-label">¿Por qué Air-Tech?</p>
+  <span class="gold-line"></span>
+  <h2 class="section-title">Características<br>Principales</h2>
+  <div class="features-grid">
+    <div class="feature-card"><span class="feature-icon">⚡</span><div class="feature-name">Curado Ultra-Rápido</div><p class="feature-desc">Listo para bonding en 2–5 minutos tras la aplicación. Ahorra tiempo en producción y reparaciones.</p></div>
+    <div class="feature-card"><span class="feature-icon">🔥</span><div class="feature-name">Resistente al Calor</div><p class="feature-desc">Formulación con caucho SBS termoelástico que mantiene la adhesión bajo altas temperaturas.</p></div>
+    <div class="feature-card"><span class="feature-icon">🎯</span><div class="feature-name">Sin Hilos</div><p class="feature-desc">Spray uniforme sin escurridos ni hilos. Cobertura limpia y pareja en toda la superficie.</p></div>
+    <div class="feature-card"><span class="feature-icon">🔧</span><div class="feature-name">Doble Aplicación</div><p class="feature-desc">Compatible con pistola de alta presión o brocha manual, adaptándose a cualquier escala de trabajo.</p></div>
+    <div class="feature-card"><span class="feature-icon">🧪</span><div class="feature-name">Fórmula Ambiental</div><p class="feature-desc">Cumple estándares ambientales nacionales. Solvente ecológico con resina natural.</p></div>
+    <div class="feature-card"><span class="feature-icon">💼</span><div class="feature-name">Alto Rendimiento</div><p class="feature-desc">Mayor eficiencia que adhesivos universales convencionales. Menor cantidad, mayor área cubierta.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ APPLICATIONS ═══ -->
+<div class="apps-bg">
+<div class="section">
+  <p class="section-label">Aplicaciones</p>
+  <span class="gold-line"></span>
+  <h2 class="section-title">Úsalo en Todo</h2>
+  <div class="apps-grid">
+    <div class="app-card"><span class="app-icon">🛋️</span><div class="app-name">Sofás</div><p class="app-desc">Tapizado de salas y muebles de descanso en cuero, tela y vinilo.</p></div>
+    <div class="app-card"><span class="app-icon">🪑</span><div class="app-name">Sillas de Oficina</div><p class="app-desc">Reposición de esponja y tela en sillas ergonómicas y ejecutivas.</p></div>
+    <div class="app-card"><span class="app-icon">🚗</span><div class="app-name">Asientos de Vehículos</div><p class="app-desc">Tapicería automotriz: carros, jeepetas, minibuses y más.</p></div>
+    <div class="app-card"><span class="app-icon">🛏️</span><div class="app-name">Colchones y Camas</div><p class="app-desc">Unión de espumas en cabeceras y bases tapizadas.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ HOW TO USE ═══ -->
+<div id="como-usar" class="steps-bg">
+<div class="section">
+  <p class="section-label">Instrucciones</p>
+  <span class="gold-line"></span>
+  <h2 class="section-title">Cómo Aplicarlo</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><div class="step-title">Preparar la Superficie</div><p class="step-text">Limpia y seca completamente ambas superficies antes de aplicar el adhesivo.</p></div>
+    <div class="step"><div class="step-num">02</div><div class="step-title">Aplicar el Cemento</div><p class="step-text">Con pistola de alta presión o brocha, cubre ambas caras de forma uniforme.</p></div>
+    <div class="step"><div class="step-num">03</div><div class="step-title">Esperar 2–5 Min.</div><p class="step-text">Deja actuar el adhesivo. El tiempo varía según temperatura y espesor del sustrato.</p></div>
+    <div class="step"><div class="step-num">04</div><div class="step-title">Presionar y Fijar</div><p class="step-text">Une las piezas y aplica presión firme. En superficies lisas, usa rodillo para mejor adherencia.</p></div>
+  </div>
+  <div class="warning-bar">
+    <span class="icon">⚠️</span>
+    <span><strong>Importante:</strong> Trabajar siempre en área ventilada. Mantener alejado de fuentes de calor y llamas. Líquido inflamable (UN1133). En caso de contacto con ojos, lavar con agua abundante y acudir al médico inmediatamente.</span>
+  </div>
+</div>
+</div>
+
+<!-- ═══ SPECS ═══ -->
+<div class="specs-bg">
+<div class="section">
+  <p class="section-label">Ficha Técnica</p>
+  <span class="gold-line"></span>
+  <h2 class="section-title">Especificaciones</h2>
+  <table class="specs-table">
+    <tr><td>Marca</td><td>Air-Tech</td></tr>
+    <tr><td>Tipo</td><td>Spray Adhesive — Cemento de Contacto</td></tr>
+    <tr><td>Componentes Principales</td><td>Caucho SBS termoelástico, solvente ecológico, resina natural</td></tr>
+    <tr><td>Composición química</td><td>Metil Carbonato 10–30%, Metil Acetato 10–20%</td></tr>
+    <tr><td>Apariencia</td><td>Líquido viscoso amarillo</td></tr>
+    <tr><td>Tiempo de curado</td><td>2–5 minutos</td></tr>
+    <tr><td>Clasificación UN</td><td>UN1133 — Adhesivos con líquido inflamable</td></tr>
+    <tr><td>Clase de peligro</td><td>Clase 3 — Líquido inflamable</td></tr>
+    <tr><td>Aplicación</td><td>Pistola de alta presión / Brocha manual</td></tr>
+    <tr><td>Usos principales</td><td>Esponja-esponja, cuero-esponja, tela-esponja, tablero-espuma</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- ═══ GALLERY ═══ -->
+<div class="gallery-bg">
+<div class="section">
+  <p class="section-label">El Producto</p>
+  <span class="gold-line"></span>
+  <h2 class="section-title">Galería</h2>
+  <div class="gallery">
+    <div class="gal-item" style="min-height:380px;"><img src="/mnt/user-data/uploads/WhatsApp_Image_2026-05-17_at_13_22_14.jpeg" alt="Air-Tech frontal" style="height:100%;min-height:380px;"></div>
+    <div class="gal-item" style="min-height:180px;"><img src="/mnt/user-data/uploads/WhatsApp_Image_2026-05-17_at_13_22_13.jpeg" alt="Etiqueta seguridad" style="height:100%;min-height:180px;"></div>
+    <div class="gal-item" style="min-height:180px;"><img src="/mnt/user-data/uploads/WhatsApp_Image_2026-05-17_at_13_22_14__1_.jpeg" alt="Instrucciones" style="height:100%;min-height:180px;"></div>
+    <div class="gal-item" style="min-height:180px;"><img src="/mnt/user-data/uploads/WhatsApp_Image_2026-05-17_at_13_22_14__2_.jpeg" alt="Tapa superior" style="height:100%;min-height:180px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-title">¿Listo para<br><em>Pegar?</em></h2>
+      <p class="cta-sub">Contáctanos por WhatsApp o visítanos en Santo Domingo Este. Atendemos tapiceros profesionales y particulares con gusto.</p>
+    </div>
+    <div class="cta-contacts">
+      <a href="https://wa.me/18297952696?text=Hola%2C+me+interesa+el+Spray+Adhesive+Air-Tech" target="_blank" class="contact-btn">
+        <span class="cb-icon">📲</span>
+        <span><span class="cb-label">WhatsApp</span><span class="cb-value">829-795-2696</span></span>
+      </a>
+      <a href="https://maps.google.com/?q=Av+25+de+Febrero+235+Santo+Domingo+Este" target="_blank" class="contact-btn">
+        <span class="cb-icon">📍</span>
+        <span><span class="cb-label">Ubicación</span><span class="cb-value">Av. 25 de Febrero #235, SDE</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">AIR · TECH</div>
+  <span>Av. 25 de Febrero #235, Santo Domingo Este 11604 &nbsp;|&nbsp; 829-795-2696</span>
+  <span>© 2026 Air-Tech Adhesive</span>
+</footer>
+
+</body>
+</html>
